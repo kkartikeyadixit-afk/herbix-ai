@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Herbix — Medicine to Plant Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">H</span>Herbix</div>
+    <div class="tagline">Medicine → Plant Guide</div>
+  </header>
+
+  <main class="stage">
+
+    <!-- SEARCH -->
+    <section class="intro">
+      <h1>What's your medicine<br>made from?</h1>
+      <div class="search-bar">
+        <input type="text" id="medInput" placeholder="Aspirin, Metformin, Quinine…" autocomplete="off">
+        <button id="exploreBtn" onclick="exploreMedicine()">Find</button>
+      </div>
+      <div class="chip-row">
+        <button class="chip" onclick="quickSearch('Aspirin')">Aspirin</button>
+        <button class="chip" onclick="quickSearch('Digoxin')">Digoxin</button>
+        <button class="chip" onclick="quickSearch('Metformin')">Metformin</button>
+        <button class="chip" onclick="quickSearch('Quinine')">Quinine</button>
+        <button class="chip" onclick="quickSearch('Reserpine')">Reserpine</button>
+      </div>
+      <div class="loading-row" id="loadingRow"><span class="spinner"></span>Tracing origin…</div>
+    </section>
+
+    <!-- EMPTY STATE -->
+    <p class="empty-hint" id="emptyHint">Type a medicine name to begin, or tap an example above.</p>
+
+    <!-- RESULT -->
+    <section class="result" id="resultSection">
+
+      <div class="label-card">
+        <div class="label-side">
+          <div class="side-tag">Medicine</div>
+          <h2 id="medName">—</h2>
+          <div class="side-note" id="useValue">—</div>
+        </div>
+        <div class="perforation"><div class="perf-badge">🌿</div></div>
+        <div class="label-side">
+          <div class="side-tag">Plant Source</div>
+          <h2 id="plantName">—</h2>
+          <div class="side-note italic" id="plantSci">—</div>
+        </div>
+      </div>
+
+      <div class="mini-facts">
+        <div class="fact">
+          <div class="fact-label">Active Compound</div>
+          <div class="fact-value" id="compoundValue">—</div>
+        </div>
+        <div class="fact">
+          <div class="fact-label">Plant's Effect</div>
+          <div class="fact-value" id="effectValue">—</div>
+        </div>
+      </div>
+
+      <div class="alt-block" id="altBlock">
+        <div class="alt-title">Natural Alternatives</div>
+        <div class="alt-tabs" id="altTabs"></div>
+        <div class="alt-panel" id="altPanel"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="foot">Real published evidence, linked below each result · Not medical advice · Consult a professional</footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
